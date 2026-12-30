@@ -116,11 +116,11 @@ section{padding:76px 0}
 .sec-head p{color:var(--muted);margin:14px 0 0;font-size:1.03rem}
 .alt{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 
-/* áreas */
-.areas{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+/* áreas: web 2 cards em cima + 3 embaixo, mesma largura total */
+.areas{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;align-items:stretch}
 .area{grid-column:span 2;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column}
-.area:nth-child(4){grid-column:2/span 2}
-.area:nth-child(5){grid-column:4/span 2}
+.area:nth-child(1),.area:nth-child(2){grid-column:span 3}
+.area:nth-child(3),.area:nth-child(4),.area:nth-child(5){grid-column:span 2}
 .area .num{font-family:var(--serif);font-size:1rem;color:var(--gold);letter-spacing:.2em}
 .area h3{font-size:1.65rem;margin:10px 0 8px}
 .area p{color:var(--muted);margin:0 0 14px;font-size:.96rem}
@@ -129,8 +129,8 @@ section{padding:76px 0}
 .area ul li::before{content:"◆";position:absolute;left:0;top:8px;font-size:.55rem;color:var(--gold)}
 .area .go{margin-top:auto;background:none;border:none;border-top:1px solid var(--line2);color:var(--gold2);font-family:var(--sans);font-weight:800;font-size:.94rem;text-align:left;padding:16px 2px 2px;cursor:pointer;min-height:44px}
 .area .go:hover{color:#fff}
-@media(max-width:900px){.area,.area:nth-child(4),.area:nth-child(5){grid-column:span 3}}
-@media(max-width:600px){.areas{grid-template-columns:1fr}.area,.area:nth-child(4),.area:nth-child(5){grid-column:auto}}
+@media(max-width:900px){.areas{gap:14px}.area{padding:24px 20px}.area h3{font-size:1.45rem}}
+@media(max-width:640px){.areas{grid-template-columns:1fr}.area,.area:nth-child(1),.area:nth-child(2),.area:nth-child(3),.area:nth-child(4),.area:nth-child(5){grid-column:auto}}
 
 /* sobre + passos */
 .sobre{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start}
